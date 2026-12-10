@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>표류 — ADRIFT</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-root"></div>
+  <div id="vignette"></div>
+  <div id="damage-vignette"></div>
+
+  <!-- 플레이 HUD -->
+  <div id="hud" class="hidden">
+    <div id="objective"><span class="label">목표</span><span id="objective-text"></span></div>
+    <div id="clock"><span id="day-label">1일차</span><span id="time-label">06:00</span></div>
+    <div id="stats">
+      <div class="stat" data-k="health"><span class="name">체력</span><div class="bar"><i></i></div></div>
+      <div class="stat" data-k="hunger"><span class="name">허기</span><div class="bar"><i></i></div></div>
+      <div class="stat" data-k="thirst"><span class="name">갈증</span><div class="bar"><i></i></div></div>
+      <div class="stat" data-k="stamina"><span class="name">기력</span><div class="bar"><i></i></div></div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="prompt"></div>
+    <div id="thought"></div>
+    <div id="hint"></div>
+  </div>
+
+  <!-- 컷신 -->
+  <div id="letterbox"><div class="lb top"></div><div class="lb bottom"></div></div>
+  <div id="fade"></div>
+  <div id="caption"></div>
+  <div id="title-card"><h1>표 류</h1><p>A D R I F T</p></div>
+  <div id="subtitle"><span class="speaker"></span><span class="line"></span></div>
+  <div id="skip-hint"></div>
+
+  <!-- 메뉴 -->
+  <div id="menu" class="hidden">
+    <div class="menu-inner">
+      <h1 class="game-title">표 류</h1>
+      <p class="game-sub">A D R I F T</p>
+      <p class="tagline">살아남는 것은 시작일 뿐이다.</p>
+      <nav>
+        <button id="btn-new">새 게임</button>
+        <button id="btn-controls">조작법</button>
+      </nav>
+      <p class="warn">이 게임은 고립, 부상, 죽음에 대한 묘사를 포함합니다.</p>
+    </div>
+  </div>
+
+  <div id="controls-panel" class="hidden panel">
+    <h2>조작법</h2>
+    <table>
+      <tr><td>W A S D</td><td>이동</td></tr>
+      <tr><td>마우스</td><td>시점</td></tr>
+      <tr><td>Shift</td><td>달리기</td></tr>
+      <tr><td>Space</td><td>점프</td></tr>
+      <tr><td>E</td><td>상호작용</td></tr>
+      <tr><td>ESC</td><td>일시정지</td></tr>
+      <tr><td>Enter (컷신 중)</td><td>건너뛰기</td></tr>
+    </table>
+    <button class="back">돌아가기</button>
+  </div>
+
+  <div id="pause" class="hidden panel">
+    <h2 id="pause-title">일시정지</h2>
+    <p id="pause-text">화면을 클릭하면 계속합니다.</p>
+  </div>
+
+  <div id="death" class="hidden">
+    <h2>당신은 섬에서 생을 마감했습니다.</h2>
+    <p id="death-text"></p>
+    <button id="btn-restart">처음부터</button>
+  </div>
+
+  <div id="loading">
+    <div class="loading-inner">
+      <p class="loading-title">표 류</p>
+      <p id="loading-text">섬을 생성하는 중...</p>
+      <div class="loading-bar"><i id="loading-fill"></i></div>
+    </div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/core/noise.js"></script>
+  <script src="js/core/textures.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/world/sky.js"></script>
+  <script src="js/world/terrain.js"></script>
+  <script src="js/world/water.js"></script>
+  <script src="js/world/vegetation.js"></script>
+  <script src="js/world/props.js"></script>
+  <script src="js/world/environment.js"></script>
+  <script src="js/game/player.js"></script>
+  <script src="js/game/survival.js"></script>
+  <script src="js/game/interaction.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/story/cutscene.js"></script>
+  <script src="js/story/chapter1.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
